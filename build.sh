@@ -9,8 +9,8 @@ mkdir -p "$P/DEBIAN" "$P/usr/bin" "$P/usr/share/applications"
 install -Dm644 icons/m3-greeter.png "$P/usr/share/icons/hicolor/256x256/apps/m3-greeter.png"
 ln -s ../share/m3-greeter-settings/settings.py "$P/usr/bin/m3-settings"
 desktop m3-settings > "$P/usr/share/applications/m3-settings.desktop"
-printf 'Package: m3-greeter-settings\nVersion: 8.0\nArchitecture: all\nMaintainer: Adithya\nDepends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, librsvg2-common\nRecommends: pkexec | policykit-1\nDescription: Settings for M3 login screens\n' > "$P/DEBIAN/control"
-dpkg-deb --root-owner-group --build "$P" dist/m3-greeter-settings_8.0_all.deb
+printf 'Package: m3-greeter-settings\nVersion: 9.0\nArchitecture: all\nMaintainer: Adithya\nDepends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, librsvg2-common\nRecommends: pkexec | policykit-1\nDescription: Settings for M3 login screens\n' > "$P/DEBIAN/control"
+dpkg-deb --root-owner-group --build "$P" dist/m3-greeter-settings_9.0_all.deb
 A=$(mktemp -d); files "$A/usr/share/m3"; cp icons/m3-greeter.png "$A/"; desktop AppRun > "$A/m3-settings.desktop"
 printf '#!/bin/sh\nexec /usr/bin/python3 "$(dirname "$(readlink -f "$0")")/usr/share/m3/settings.py" "$@"\n' > "$A/AppRun"
 chmod 755 "$A" "$A/AppRun"

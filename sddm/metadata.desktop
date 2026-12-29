@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=M3
+Description=Material 3 style login
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=m3
+QtVersion=5
